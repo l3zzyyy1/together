@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0c0d12">
+  <title>Together — смотрите вместе</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="#"><span class="brand-mark">t</span> together<span class="dot">.</span></a>
+      <div class="top-status"><i></i><span id="connection">Подключение...</span></div>
+    </header>
+
+    <section id="welcome" class="welcome">
+      <div class="eyebrow">WATCH TOGETHER · ANYWHERE</div>
+      <h1>Ваши видео.<br><span>Ваша компания.</span></h1>
+      <p>Создайте комнату, отправьте ссылку друзьям и смотрите вместе — на любом устройстве.</p>
+      <div class="join-card">
+        <label for="nickname">Ваше имя</label>
+        <input id="nickname" maxlength="24" placeholder="Например, Alex" value="">
+        <div class="join-actions">
+          <button id="createRoom" class="primary">Создать комнату <span>↗</span></button>
+          <div class="join-divider">или</div>
+          <div class="join-code"><input id="roomCode" maxlength="8" placeholder="Код комнаты"><button id="joinRoom" class="secondary">Войти</button></div>
+        </div>
+      </div>
+      <div class="features"><span>✦ Синхронизация</span><span>✦ Общий чат</span><span>✦ До любого устройства</span></div>
+    </section>
+
+    <section id="watch" class="watch hidden">
+      <div class="room-heading">
+        <div><div class="eyebrow">ВАША КОМНАТА</div><h2>Смотрим вместе</h2><div class="room-sub">Код: <b id="roomLabel"></b> <button id="copyInvite" class="text-button">Скопировать приглашение ↗</button></div></div>
+        <button id="leaveRoom" class="secondary small">Выйти</button>
+      </div>
+      <div class="watch-grid">
+        <div class="main-column">
+          <div class="player-wrap">
+            <div id="emptyPlayer" class="empty-player"><div class="play-symbol">▶</div><h3>Что будем смотреть?</h3><p>Добавьте видео — оно появится у всех участников комнаты.</p></div>
+            <div id="player" class="player hidden"></div>
+            <div id="playerOverlay" class="player-overlay hidden">Ожидание видео…</div>
+          </div>
+          <div class="video-toolbar">
+            <div><div class="eyebrow">СЕЙЧАС СМОТРИМ</div><strong id="videoTitle">Видео не выбрано</strong></div>
+            <span id="syncLabel" class="sync-label">● Синхронизация включена</span>
+          </div>
+          <div class="add-video panel">
+            <div class="panel-title">Добавить видео</div>
+            <div class="source-tabs">
+              <button class="tab active" data-type="url">Ссылка</button>
+              <button class="tab" data-type="youtube">YouTube</button>
+              <button class="tab" data-type="twitch">Twitch</button>
+              <button class="tab" data-type="tiktok">TikTok</button>
+              <button class="tab" data-type="upload">Загрузить</button>
+            </div>
+            <div id="urlEntry" class="entry-row"><input id="videoUrl" placeholder="Вставьте ссылку на MP4 или поддерживаемое видео"><button id="addUrl" class="primary">Добавить</button></div>
+            <div id="uploadEntry" class="entry-row hidden"><label class="file-label" for="videoFile">Выбрать видеофайл</label><input id="videoFile" type="file" accept="video/*"><span id="uploadName">MP4, WebM, MOV и другие</span></div>
+            <p class="hint">YouTube, Twitch и TikTok открываются во встроенном плеере, если площадка разрешает встраивание. Для других сайтов вставьте ссылку на видео или embed-страницу.</p>
+          </div>
+        </div>
+        <aside class="sidebar">
+          <div class="panel people-panel"><div class="panel-title">В комнате <span id="memberCount">0</span></div><div id="members" class="members"></div></div>
+          <div class="panel chat-panel"><div class="chat-head"><div class="panel-title">Общий чат</div><span class="live-dot">● LIVE</span></div><div id="messages" class="messages"><div class="chat-empty">Пока тихо. Начните общение 👋</div></div><form id="chatForm" class="chat-form"><input id="chatInput" maxlength="500" placeholder="Написать сообщение…"><button aria-label="Отправить">↑</button></form></div>
+        </aside>
+      </div>
+    </section>
+    <footer>TOGETHER © 2026 <span>Создано, чтобы быть ближе.</span></footer>
+  </main>
+  <script src="/socket.io/socket.io.js"></script><script src="/app.js"></script>
+</body></html>
